@@ -14,7 +14,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write # Required by reusable workflow for PR comments
-    uses: 3ware/workflows/.github/workflows/reusable-validate-pr-title.yaml@v6.0.0
+    uses: 3ware/workflows/.github/workflows/reusable-validate-pr-title.yaml@v6.1.0
     with:
       scopes: |
         actions
