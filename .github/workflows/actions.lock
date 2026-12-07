@@ -5,7 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/actions-lockfile-check.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/create-github-app-token@v3.3.0'
+        - 'actions/create-github-app-token@v3.4.0'
         - 'planetscale/ghcommit-action@v0.2.22'
     '.github/workflows/lint.yaml': []
     '.github/workflows/pr-check.yaml':
@@ -13,13 +13,13 @@ workflows:
         - 'lekman/auto-approve-action@v1'
         - 'poseidon/wait-for-status-checks@v0.7.0'
     '.github/workflows/release.yaml':
-        - 'actions/create-github-app-token@v3.3.0'
+        - 'actions/create-github-app-token@v3.4.0'
         - 'googleapis/release-please-action@v5.0.0'
     '.github/workflows/scheduled.yaml':
         - 'mattraks/delete-workflow-runs@v2.1.0'
     '.github/workflows/trunk-upgrade.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/create-github-app-token@v3.3.0'
+        - 'actions/create-github-app-token@v3.4.0'
         - 'trunk-io/trunk-action@v2.0.0'
 dependencies:
     'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae':
@@ -37,9 +37,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/create-github-app-token@v3.3.0':
-        ref: 'v3.3.0'
-        commit: 'sha1-64ab729a6294000f5aa4a4bc0b73d1f32bc45510'
+    'actions/create-github-app-token@v3.4.0':
+        ref: 'v3.4.0'
+        commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
         owner_id: 44036562
         repo_id: 642580244
     'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3':
