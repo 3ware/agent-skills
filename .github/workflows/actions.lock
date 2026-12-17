@@ -10,18 +10,18 @@ workflows:
         - 'planetscale/ghcommit-action@v0.2.22'
     '.github/workflows/lint.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'jdx/mise-action@v5.3.0'
+        - 'jdx/mise-action@v5.5.0'
         - 'trunk-io/trunk-action@v2.0.0'
     '.github/workflows/pull-request-ci.yaml': []
     '.github/workflows/release.yaml':
-        - 'actions/create-github-app-token@v3.3.0'
+        - 'actions/create-github-app-token@v3.4.0'
         - 'googleapis/release-please-action@v5.0.0'
     '.github/workflows/scheduled.yaml':
         - 'mattraks/delete-workflow-runs@v2.1.0'
     '.github/workflows/trunk-upgrade.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/create-github-app-token@v3.3.0'
-        - 'jdx/mise-action@v5.3.0'
+        - 'actions/create-github-app-token@v3.4.0'
+        - 'jdx/mise-action@v5.5.0'
         - 'trunk-io/trunk-action@v2.0.0'
 dependencies:
     'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae':
@@ -39,11 +39,6 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/create-github-app-token@v3.3.0':
-        ref: 'v3.3.0'
-        commit: 'sha1-64ab729a6294000f5aa4a4bc0b73d1f32bc45510'
-        owner_id: 44036562
-        repo_id: 642580244
     'actions/create-github-app-token@v3.4.0':
         ref: 'v3.4.0'
         commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
@@ -69,9 +64,9 @@ dependencies:
         commit: 'sha1-45996ed1f6d02564a971a2fa1b5860e934307cf7'
         owner_id: 16785467
         repo_id: 262236530
-    'jdx/mise-action@v5.3.0':
-        ref: 'v5.3.0'
-        commit: 'sha1-924e7c586e33d7d4bae9c14e26c5d22e2beb6e78'
+    'jdx/mise-action@v5.5.0':
+        ref: 'v5.5.0'
+        commit: 'sha1-7e2b3c3d1450331892809a84e22e30e3f52c1e92'
         owner_id: 216188
         repo_id: 738284564
     'mattraks/delete-workflow-runs@v2.1.0':

@@ -5,7 +5,7 @@ runs:
   using: composite
   steps:
     - name: Install mise tools
-      uses: jdx/mise-action@v5.3.0
+      uses: jdx/mise-action@v5.5.0
       with:
         # On a cache hit mise skips installing uv, so the postinstall hook that installs skills-ref never runs
         cache: false
