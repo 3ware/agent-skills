@@ -1,0 +1,12 @@
+name: Trunk CI setup
+description: Install tools required by Trunk linters
+
+runs:
+  using: composite
+  steps:
+    - name: Install mise tools
+      uses: jdx/mise-action@v5.3.0
+      with:
+        # On a cache hit mise skips installing uv, so the postinstall hook that installs skills-ref never runs
+        cache: false
+        minimum_release_age: 14d
