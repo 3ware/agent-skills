@@ -33,7 +33,8 @@ jobs:
         id: verify-lockfile
         uses: github/gh-actions-lock@verify/v0.5.1
         with:
-          args: --no-interactive --verify
+          # trunk-action references setup-ci via ./, which gh-actions-lock cannot follow
+          args: --ignore-local-actions --no-interactive --verify
 
   update:
     needs: verify
@@ -59,7 +60,8 @@ jobs:
       - name: Update Lockfile
         uses: github/gh-actions-lock@verify/v0.5.1
         with:
-          args: --no-interactive --no-onboard
+          # trunk-action references setup-ci via ./, which gh-actions-lock cannot follow
+          args: --ignore-local-actions --no-interactive --no-onboard
 
       # Workflow triggered by GITHUB_TOKEN require manual approval
       # Use 3ware application token for lockfile commits

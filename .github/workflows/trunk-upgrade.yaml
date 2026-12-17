@@ -18,6 +18,13 @@ jobs:
       contents: read # Required by checkout step
     runs-on: ubuntu-slim
     steps:
+      # Lock setup-ci's dependencies because trunk-action references it via ./.
+      # TODO: Remove when gh-actions-lock can cover trunk-action's setup-ci reference.
+      - name: Lock setup-ci dependencies
+        # trunk-ignore(actionlint/if-cond): https://github.com/kjanat/actionlint/blob/master/docs/checks.md#constant-conditions-at-if
+        if: false
+        uses: $/.trunk/setup-ci
+
       # Uses github.token for authentication
       - name: Checkout
         uses: actions/checkout@v7.0.1
