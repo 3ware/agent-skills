@@ -5,13 +5,13 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/actions-lockfile-check.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/create-github-app-token@v3.3.0'
+        - 'actions/create-github-app-token@v3.4.0'
+        - 'github/gh-actions-lock@verify/v0.5.1'
         - 'planetscale/ghcommit-action@v0.2.22'
-    '.github/workflows/lint.yaml': []
-    '.github/workflows/pr-check.yaml':
+    '.github/workflows/lint.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'lekman/auto-approve-action@v1'
-        - 'poseidon/wait-for-status-checks@v0.7.0'
+        - 'trunk-io/trunk-action@v2.0.0'
+    '.github/workflows/pull-request-ci.yaml': []
     '.github/workflows/release.yaml':
         - 'actions/create-github-app-token@v3.3.0'
         - 'googleapis/release-please-action@v5.0.0'
@@ -42,6 +42,11 @@ dependencies:
         commit: 'sha1-64ab729a6294000f5aa4a4bc0b73d1f32bc45510'
         owner_id: 44036562
         repo_id: 642580244
+    'actions/create-github-app-token@v3.4.0':
+        ref: 'v3.4.0'
+        commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
+        owner_id: 44036562
+        repo_id: 642580244
     'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3':
         ref: 'v9.0.0'
         commit: 'sha1-3a2844b7e9c422d3c10d287c895573f7108da1b3'
@@ -52,16 +57,16 @@ dependencies:
         commit: 'sha1-043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
         owner_id: 44036562
         repo_id: 192625955
+    'github/gh-actions-lock@verify/v0.5.1':
+        ref: 'verify/v0.5.1'
+        commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
+        owner_id: 9919
+        repo_id: 1217640442
     'googleapis/release-please-action@v5.0.0':
         ref: 'v5.0.0'
         commit: 'sha1-45996ed1f6d02564a971a2fa1b5860e934307cf7'
         owner_id: 16785467
         repo_id: 262236530
-    'lekman/auto-approve-action@v1':
-        ref: 'v1'
-        commit: 'sha1-a936b84a6b145980623b78998fca2e6a2a311413'
-        owner_id: 5329253
-        repo_id: 999997896
     'mattraks/delete-workflow-runs@v2.1.0':
         ref: 'v2.1.0'
         commit: 'sha1-b3018382ca039b53d238908238bd35d1fb14f8ee'
@@ -77,11 +82,6 @@ dependencies:
         commit: 'sha1-a6b150b81dca5dd027baa898604418eec9e11465'
         owner_id: 35612527
         repo_id: 624461067
-    'poseidon/wait-for-status-checks@v0.7.0':
-        ref: 'v0.7.0'
-        commit: 'sha1-e7e24423722c5b8e97a6dd5848827d2a412f812d'
-        owner_id: 31020170
-        repo_id: 667719783
     'trunk-io/trunk-action@v2.0.0':
         ref: 'v2.0.0'
         commit: 'sha1-e1234e67a86010d61ddac8d8ebf4b783e2ffd2fa'

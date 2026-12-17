@@ -1,0 +1,44 @@
+name: Pull Request CI
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+    branches: [main]
+
+# Disable permissions for all available scopes
+permissions: {}
+
+jobs:
+  pr-check:
+    name: PR Checks
+    permissions:
+      checks: read # Required by the reusable PR checks / Status Checks job
+      contents: write # Required by the reusable PR checks / Auto-Approve PR job
+      pull-requests: write # Required by the reusable PR checks workflow
+      # TODO: Reusable workflows still require pinning to a SHA
+      # https://github.com/github/gh-actions-lock/issues/179
+    uses: 3ware/workflows/.github/workflows/reusable-pr-checks.yaml@b4f66cd5f030981367ee39391f938bfd7dad7775 # v7.1.0
+    with:
+      auto-approve-allowed-authors: 3ware[bot], renovate[bot]
+      auto-approve-path-filters: >
+        .github/gh-actions-lock.version,
+        .github/workflows/actions-lockfile-check.yaml,
+        .github/workflows/actions.lock,
+        .github/workflows/lint.yaml,
+        .github/workflows/pull-request-ci.yaml,
+        .github/workflows/release.yaml,
+        .github/workflows/scheduled.yaml,
+        .github/workflows/trunk-upgrade.yaml,
+        .trunk/trunk.yaml
+      pr-title-scopes: |
+        actions
+        config
+        deps
+        release
+        renovate
+        skill
+        security
+        trunk
+    secrets:
+      github-app-id: ${{ secrets.THREEWARE_RELEASE_APPLICATION_ID }}
+      github-app-private-key: ${{ secrets.THREEWARE_RELEASE_APPLICATION_PRIVATE_KEY }}

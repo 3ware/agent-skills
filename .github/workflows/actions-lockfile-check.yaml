@@ -23,14 +23,30 @@ jobs:
       contents: read
     runs-on: ubuntu-slim
     timeout-minutes: 10
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - run: gh extension install github/gh-actions-lock --pin "$(<.github/gh-actions-lock.version)"
-      - run: gh actions-lock --verify
+
+      # Use 3ware application token for gh CLI; allows lock files to accessed
+      # in workflows repository
+      - name: Get GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3.4.0
+        with:
+          client-id: ${{ secrets.THREEWARE_RELEASE_APPLICATION_ID }}
+          private-key: ${{ secrets.THREEWARE_RELEASE_APPLICATION_PRIVATE_KEY }}
+          permission-contents: read # Required to read repository contents
+          owner: ${{ github.repository_owner }}
+          repositories: |
+            ${{ github.repository }}
+            workflows
+
+      - name: Verify Lockfile
+        uses: github/gh-actions-lock@verify/v0.5.1
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          args: --no-interactive --verify
 
   update:
     needs: verify
@@ -42,33 +58,49 @@ jobs:
       contents: read # Required to checkout the repository
     runs-on: ubuntu-latest # Uses Docker container; cannot use ubuntu-slim
     timeout-minutes: 10
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - run: gh extension install github/gh-actions-lock --pin "$(<.github/gh-actions-lock.version)"
-      - run: gh actions-lock
 
-      # Workflow triggered by GITHUB_TOKEN require manual approval
-      # Use threeware-bot application token for lockfile commits
-      - name: Get GitHub App token
-        id: app-token
-        uses: actions/create-github-app-token@v3.3.0
+      # Read-only token; gh actions-lock resolves actions from this repo and edc-workflows
+      - name: Get GitHub App read token
+        id: app-token-read
+        uses: actions/create-github-app-token@v3.4.0
+        with:
+          client-id: ${{ secrets.THREEWARE_RELEASE_APPLICATION_ID }}
+          private-key: ${{ secrets.THREEWARE_RELEASE_APPLICATION_PRIVATE_KEY }}
+          permission-contents: read # Required to read repository contents
+          owner: ${{ github.repository_owner }}
+          repositories: |
+            ${{ github.repository }}
+            workflows
+
+      - name: Update Lockfile
+        uses: github/gh-actions-lock@verify/v0.5.1
+        with:
+          token: ${{ steps.app-token-read.outputs.token }}
+          args: --no-interactive --no-onboard
+
+      # Use 3ware application token for lockfile commits; write access to this repo only
+      - name: Get GitHub App write token
+        id: app-token-write
+        uses: actions/create-github-app-token@v3.4.0
         with:
           client-id: ${{ secrets.THREEWARE_RELEASE_APPLICATION_ID }}
           private-key: ${{ secrets.THREEWARE_RELEASE_APPLICATION_PRIVATE_KEY }}
           permission-contents: write # Required to commit updates to the lockfile
           permission-workflows: write # Required to update workflow files (actions.lock) is in the workflows directory
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.repository }}
 
       - name: Commit Lockfile Updates
         # cspell:disable-next-line
         uses: planetscale/ghcommit-action@v0.2.22
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ steps.app-token-write.outputs.token }}
         with:
           repo: ${{ github.repository }}
           branch: ${{ github.head_ref }}
-          file_pattern: .github/workflows/actions.lock
+          file_pattern: .github/workflows/**
           commit_message: update actions lockfile
