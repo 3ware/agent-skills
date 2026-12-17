@@ -1,5 +1,5 @@
 ---
-name: opentofu-preferences
+name: invalid-name
 description: Applies tested conventions for OpenTofu/Terraform HCL - conditional resources with lifecycle enabled, variables.tf layout and validation error messages, output ordering, child module structure and commit-pinned community modules. Use when writing, reviewing or refactoring .tf files or tofu modules, even if the user says "Terraform". Not for state backends, CI pipelines or testing strategy.
 license: Apache-2.0
 compatibility: Requires OpenTofu >= 1.11 (lifecycle enabled meta-argument).
