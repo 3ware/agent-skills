@@ -1,4 +1,4 @@
-name: Actions Lockfile Check
+name: Actions Lockfile Validation
 
 on:
   pull_request:
@@ -18,89 +18,67 @@ concurrency:
 
 jobs:
   verify:
-    name: Verify Lockfile
+    name: Lockfile Check
     permissions:
       contents: read
     runs-on: ubuntu-slim
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7.0.1
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      # Use 3ware application token for gh CLI; allows lock files to accessed
-      # in workflows repository
-      - name: Get GitHub App token
-        id: app-token
-        uses: actions/create-github-app-token@v3.4.0
-        with:
-          client-id: ${{ secrets.THREEWARE_RELEASE_APPLICATION_ID }}
-          private-key: ${{ secrets.THREEWARE_RELEASE_APPLICATION_PRIVATE_KEY }}
-          permission-contents: read # Required to read repository contents
-          owner: ${{ github.repository_owner }}
-          repositories: |
-            ${{ github.repository }}
-            workflows
-
       - name: Verify Lockfile
+        id: verify-lockfile
         uses: github/gh-actions-lock@verify/v0.5.1
         with:
-          token: ${{ steps.app-token.outputs.token }}
           args: --no-interactive --verify
 
   update:
     needs: verify
-    # Override default 'success' status check with 'failure' and run only if the verify job failed
+    # Override default 'success' status check with 'failure'
+    # Run if the verify job failed in this repository - not for forks
     # https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions
-    if: ${{ failure() && needs.verify.result == 'failure' }}
+    if: >-
+      ${{ failure()
+          && needs.verify.result == 'failure'
+          && github.event.pull_request.head.repo.full_name == github.repository }}
     name: Update Lockfile
     permissions:
       contents: read # Required to checkout the repository
     runs-on: ubuntu-latest # Uses Docker container; cannot use ubuntu-slim
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7.0.1
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-
-      # Read-only token; gh actions-lock resolves actions from this repo and edc-workflows
-      - name: Get GitHub App read token
-        id: app-token-read
-        uses: actions/create-github-app-token@v3.4.0
-        with:
-          client-id: ${{ secrets.THREEWARE_RELEASE_APPLICATION_ID }}
-          private-key: ${{ secrets.THREEWARE_RELEASE_APPLICATION_PRIVATE_KEY }}
-          permission-contents: read # Required to read repository contents
-          owner: ${{ github.repository_owner }}
-          repositories: |
-            ${{ github.repository }}
-            workflows
+          ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Update Lockfile
         uses: github/gh-actions-lock@verify/v0.5.1
         with:
-          token: ${{ steps.app-token-read.outputs.token }}
           args: --no-interactive --no-onboard
 
-      # Use 3ware application token for lockfile commits; write access to this repo only
-      - name: Get GitHub App write token
-        id: app-token-write
+      # Workflow triggered by GITHUB_TOKEN require manual approval
+      # Use 3ware application token for lockfile commits
+      - name: Get GitHub App token
+        id: app-token
         uses: actions/create-github-app-token@v3.4.0
         with:
           client-id: ${{ secrets.THREEWARE_RELEASE_APPLICATION_ID }}
           private-key: ${{ secrets.THREEWARE_RELEASE_APPLICATION_PRIVATE_KEY }}
           permission-contents: write # Required to commit updates to the lockfile
           permission-workflows: write # Required to update workflow files (actions.lock) is in the workflows directory
-          owner: ${{ github.repository_owner }}
-          repositories: ${{ github.repository }}
 
       - name: Commit Lockfile Updates
         # cspell:disable-next-line
         uses: planetscale/ghcommit-action@v0.2.22
         env:
-          GITHUB_TOKEN: ${{ steps.app-token-write.outputs.token }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
         with:
           repo: ${{ github.repository }}
           branch: ${{ github.head_ref }}
-          file_pattern: .github/workflows/**
+          file_pattern: .github/workflows/actions.lock
           commit_message: update actions lockfile
