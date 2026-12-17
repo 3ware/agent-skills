@@ -9,13 +9,32 @@ on:
 permissions: {}
 
 jobs:
-  trunk:
+  trunk-code-quality:
     name: Trunk Code Quality
     permissions:
-      contents: read
-    uses: 3ware/workflows/.github/workflows/reusable-trunk-code-quality.yaml@v6.1.0
-    with:
-      trunk-arguments: --exclude=skills-ref
-    secrets:
-      github-app-id: ${{ secrets.THREEWARE_RELEASE_APPLICATION_ID }}
-      github-app-private-key: ${{ secrets.THREEWARE_RELEASE_APPLICATION_PRIVATE_KEY }}
+      actions: write # Allow trunk to access the actions cache
+      checks: write # Allow trunk to post annotations
+      contents: read # Required to checkout the repository
+    runs-on: ubuntu-slim
+    concurrency:
+      group: trunk-${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+      cancel-in-progress: true
+    steps:
+      # Lock setup-ci's dependencies because trunk-action references it via ./
+      # TODO: Remove when gh-actions-lock can cover trunk-action's setup-ci reference
+      - name: Lock setup-ci dependencies
+        # trunk-ignore(actionlint/if-cond): https://github.com/kjanat/actionlint/blob/master/docs/checks.md#constant-conditions-at-if
+        if: false
+        uses: $/.trunk/setup-ci
+
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run Code Quality
+        uses: trunk-io/trunk-action@v2.0.0
+        with:
+          # Run 'trunk check --all' on linter upgrades to verify updates do not
+          # produce errors
+          arguments: ${{ github.head_ref == 'trunk-io/update-trunk' && '--all' || '' }}

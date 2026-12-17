@@ -1,4 +1,4 @@
-name: Actions Lockfile Check
+name: Actions Lockfile Validation
 
 on:
   pull_request:
@@ -18,44 +18,56 @@ concurrency:
 
 jobs:
   verify:
-    name: Verify Lockfile
+    name: Lockfile Check
     permissions:
       contents: read
     runs-on: ubuntu-slim
     timeout-minutes: 10
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v7.0.1
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - run: gh extension install github/gh-actions-lock --pin "$(<.github/gh-actions-lock.version)"
-      - run: gh actions-lock --verify
+
+      - name: Verify Lockfile
+        id: verify-lockfile
+        uses: github/gh-actions-lock@verify/v0.5.1
+        with:
+          # trunk-action references setup-ci via ./, which gh-actions-lock cannot follow
+          args: --ignore-local-actions --no-interactive --verify
 
   update:
     needs: verify
-    # Override default 'success' status check with 'failure' and run only if the verify job failed
+    # Override default 'success' status check with 'failure'
+    # Run if the verify job failed in this repository - not for forks
     # https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions
-    if: ${{ failure() && needs.verify.result == 'failure' }}
+    if: >-
+      ${{ failure()
+          && needs.verify.result == 'failure'
+          && github.event.pull_request.head.repo.full_name == github.repository }}
     name: Update Lockfile
     permissions:
       contents: read # Required to checkout the repository
     runs-on: ubuntu-latest # Uses Docker container; cannot use ubuntu-slim
     timeout-minutes: 10
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v7.0.1
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - run: gh extension install github/gh-actions-lock --pin "$(<.github/gh-actions-lock.version)"
-      - run: gh actions-lock
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Update Lockfile
+        uses: github/gh-actions-lock@verify/v0.5.1
+        with:
+          # trunk-action references setup-ci via ./, which gh-actions-lock cannot follow
+          args: --ignore-local-actions --no-interactive --no-onboard
 
       # Workflow triggered by GITHUB_TOKEN require manual approval
-      # Use threeware-bot application token for lockfile commits
+      # Use 3ware application token for lockfile commits
       - name: Get GitHub App token
         id: app-token
-        uses: actions/create-github-app-token@v3.3.0
+        uses: actions/create-github-app-token@v3.4.0
         with:
           client-id: ${{ secrets.THREEWARE_RELEASE_APPLICATION_ID }}
           private-key: ${{ secrets.THREEWARE_RELEASE_APPLICATION_PRIVATE_KEY }}

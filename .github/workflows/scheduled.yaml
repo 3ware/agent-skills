@@ -2,13 +2,12 @@ name: Scheduled
 on:
   schedule:
     - cron: 0 0 1 * *
-  workflow_dispatch: {}
 
 # Disable permissions for all available scopes
 permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.repository }}
+  group: ${{ github.workflow }}
   cancel-in-progress: true
 
 jobs:

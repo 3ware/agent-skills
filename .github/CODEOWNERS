@@ -1,9 +1,13 @@
-# Require review from repository maintainer team
-/.editorconfig @3ware/repo-maintainers
-/.github/README.md @3ware/repo-maintainers
-/.github/release-please-config.json @3ware/repo-maintainers
-/.github/release-please-manifest.json @3ware/repo-maintainers
-/.github/renovate.json @3ware/repo-maintainers
-/.vscode/** @3ware/repo-maintainers
-/CHANGELOG.md @3ware/repo-maintainers
-/skills/** @3ware/repo-maintainers
+# Require review from repository maintainers for everything by default.
+* @3ware/repo-maintainers
+
+# Files below have no owner so pull-request-ci can auto-approve them.
+# Keep in sync with auto-approve-path-filters in .github/workflows/pull-request-ci.yaml
+/.github/gh-actions-lock.version
+/.github/workflows/actions-lockfile-check.yaml
+/.github/workflows/actions.lock
+/.github/workflows/lint.yaml
+/.github/workflows/release.yaml
+/.github/workflows/scheduled.yaml
+/.github/workflows/trunk-upgrade.yaml
+/.trunk/trunk.yaml
