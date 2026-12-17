@@ -10,4 +10,5 @@
 /.github/workflows/release.yaml
 /.github/workflows/scheduled.yaml
 /.github/workflows/trunk-upgrade.yaml
+/.trunk/setup-ci/action.yaml
 /.trunk/trunk.yaml
