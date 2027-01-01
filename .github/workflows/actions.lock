@@ -10,18 +10,18 @@ workflows:
         - 'planetscale/ghcommit-action@v0.2.22'
     '.github/workflows/lint.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'jdx/mise-action@v5.5.0'
+        - 'jdx/mise-action@v5.6.2'
         - 'trunk-io/trunk-action@v2.0.0'
     '.github/workflows/pull-request-ci.yaml': []
     '.github/workflows/release.yaml':
         - 'actions/create-github-app-token@v3.4.0'
-        - 'googleapis/release-please-action@v5.0.0'
+        - 'googleapis/release-please-action@v5.0.3'
     '.github/workflows/scheduled.yaml':
-        - 'mattraks/delete-workflow-runs@v2.1.0'
+        - 'mattraks/delete-workflow-runs@v2.1.1'
     '.github/workflows/trunk-upgrade.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.4.0'
-        - 'jdx/mise-action@v5.5.0'
+        - 'jdx/mise-action@v5.6.2'
         - 'trunk-io/trunk-action@v2.0.0'
 dependencies:
     'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae':
@@ -59,19 +59,19 @@ dependencies:
         commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
         owner_id: 9919
         repo_id: 1217640442
-    'googleapis/release-please-action@v5.0.0':
-        ref: 'v5.0.0'
-        commit: 'sha1-45996ed1f6d02564a971a2fa1b5860e934307cf7'
+    'googleapis/release-please-action@v5.0.3':
+        ref: 'v5.0.3'
+        commit: 'sha1-551209b7dd10cb61b2fbcdce28aa097d1e689759'
         owner_id: 16785467
         repo_id: 262236530
-    'jdx/mise-action@v5.5.0':
-        ref: 'v5.5.0'
-        commit: 'sha1-7e2b3c3d1450331892809a84e22e30e3f52c1e92'
+    'jdx/mise-action@v5.6.2':
+        ref: 'v5.6.2'
+        commit: 'sha1-409a78585f16b1cb5a75497118d8054c35839b01'
         owner_id: 216188
         repo_id: 738284564
-    'mattraks/delete-workflow-runs@v2.1.0':
-        ref: 'v2.1.0'
-        commit: 'sha1-b3018382ca039b53d238908238bd35d1fb14f8ee'
+    'mattraks/delete-workflow-runs@v2.1.1':
+        ref: 'v2.1.1'
+        commit: 'sha1-93cc6b310f2e1f16ade2cf51be59f08a95475721'
         owner_id: 16359027
         repo_id: 311281851
     'peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1':
